@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Welcome to RubyWell — Module 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--purple-deep:#380036;--purple-mid:#700083;--purple-bright:#AF56E9;--lilac:#EBD8FF;--lilac-mid:#D9B5FF;--lilac-pale:#F0E2FF;--lilac-white:#FCFAFF;--coral:#FF4F58;--coral-light:#FFC7C1;--coral-pale:#FFF0EF;--yellow:#FFDD7D;--yellow-pale:#FFEFC1;--grey-bg:#F2F0EE;--white:#FFFFFF;--ink:#1A0018;--ink-60:#6B4E6A;--ink-30:#C4B0C3;--success:#1A7A4A;--success-light:#E8F5EE;--radius:16px;--radius-sm:10px;--radius-pill:100px}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--lilac);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex;animation:screenIn 0.32s cubic-bezier(0.4,0,0.2,1)}
+@keyframes screenIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.header{background:var(--white);border-bottom:1px solid rgba(56,0,54,0.08);padding:13px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:8px;flex-shrink:0;text-decoration:none}
+.logo-star{width:26px;height:26px;flex-shrink:0}
+.logo-name{font-weight:700;font-size:16px;color:var(--purple-deep);letter-spacing:-0.3px}
+.header-right{flex:1;text-align:right}
+.header-label{font-size:11px;font-weight:600;color:var(--ink-60);letter-spacing:0.4px;text-transform:uppercase}
+.progress-track{height:3px;background:#D9B5FF;border-radius:4px;margin-top:5px;overflow:hidden}
+.progress-bar{height:3px;background:#380036;border-radius:4px;transition:width 0.5s cubic-bezier(0.4,0,0.2,1)}
+.content{flex:1;padding:28px 20px 24px;max-width:560px;width:100%;margin:0 auto}
+.bottom-nav{position:sticky;bottom:0;background:transparent;padding:24px 0 28px;display:flex;flex-direction:column;gap:8px;z-index:99;width:100%;max-width:560px;margin:0 auto;}
+.btn{display:block;width:100%;padding:17px 24px;border-radius:var(--radius-pill);font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;text-align:center;border:none;cursor:pointer;transition:all 0.15s ease;box-shadow:0 4px 16px rgba(0,0,0,0.14)}
+.btn:active{transform:scale(0.97)}
+.btn-primary{background:var(--coral);color:var(--white)}
+.btn-primary:hover{background:#e83d46}
+.btn-secondary{background:var(--white);color:var(--coral);border:2px solid var(--coral)}
+.btn-secondary:hover{background:var(--coral-pale)}
+.btn-disabled{background:var(--ink-30);color:var(--white);cursor:not-allowed;box-shadow:none}
+#screen-email{background:var(--lilac);position:relative;overflow:hidden}
+#screen-email::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 15% 18%,rgba(175,86,233,0.18) 0%,transparent 45%),radial-gradient(circle at 88% 72%,rgba(255,79,88,0.12) 0%,transparent 45%),radial-gradient(circle at 52% 48%,rgba(255,221,125,0.10) 0%,transparent 52%);pointer-events:none;z-index:0}
+.deco-stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.deco-star{position:absolute}
+#screen-email .content{position:relative;z-index:1}
+.welcome-top{padding-top:40px;text-align:center;margin-bottom:28px}
+.welcome-logo-wrap{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:28px}
+.welcome-logo-star{width:34px;height:34px}
+.welcome-logo-name{font-weight:700;font-size:21px;color:var(--purple-deep);letter-spacing:-0.4px}
+.welcome-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--coral);margin-bottom:12px}
+.welcome-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;line-height:1.15;color:var(--purple-deep);letter-spacing:-0.7px;margin-bottom:12px}
+.welcome-title em{font-style:italic;color:var(--coral)}
+.welcome-sub{font-size:17px;color:var(--ink-60);line-height:1.68;max-width:340px;margin:0 auto}
+.module-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 0}
+.module-tag{background:var(--white);border:1.5px solid var(--lilac-mid);color:var(--purple-mid);font-size:14px;font-weight:600;padding:6px 14px;border-radius:var(--radius-pill)}
+.form-card{background:var(--white);border-radius:var(--radius);padding:22px 20px;box-shadow:0 2px 20px rgba(56,0,54,0.07)}
+.form-label{display:block;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--purple-deep);margin-bottom:8px}
+.form-input{width:100%;padding:14px 16px;border:1.5px solid var(--lilac-mid);border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;color:var(--ink);background:var(--lilac-white);outline:none;transition:border-color 0.15s;-webkit-appearance:none}
+.form-input:focus{border-color:var(--purple-bright);background:var(--white)}
+.form-input.error{border-color:var(--coral)}
+.form-input::placeholder{color:var(--ink-30)}
+.form-error{font-size:12px;color:var(--coral);margin-top:6px;display:none;font-weight:500}
+.form-error.visible{display:block}
+#screen-content,#screen-quiz{background:#F0E2FF}
+.screen-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1.25;color:var(--purple-deep);letter-spacing:-0.4px;margin-bottom:18px}
+.body-text p{font-size:17px;line-height:1.72;color:#242424;margin-bottom:14px}
+.body-text p:last-child{margin-bottom:0}
+.team-grid{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.team-card{background:var(--white);border-radius:var(--radius);padding:18px;border-left:4px solid var(--purple-bright)}
+.team-role{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--coral);margin-bottom:5px}
+.team-desc{font-size:16px;line-height:1.65;color:#242424}
+.expect-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.expect-item{background:var(--white);border-radius:var(--radius);padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.expect-num{width:30px;height:30px;background:var(--purple-deep);color:var(--yellow);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.expect-text{font-size:16px;line-height:1.65;color:#242424;padding-top:5px}
+.expect-text strong{color:var(--ink);font-weight:700}
+.video-wrap{background:var(--purple-deep);border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;position:relative;margin-bottom:12px}
+.video-wrap iframe{width:100%;height:100%;border:none;display:block}
+.video-watched-badge{display:none;align-items:center;gap:6px;background:var(--success-light);color:var(--success);font-size:13px;font-weight:600;padding:8px 14px;border-radius:var(--radius-sm);margin-bottom:14px}
+.video-watched-badge.show{display:flex}
+.video-gate-notice{display:none;align-items:center;gap:8px;background:var(--yellow-pale);border:1.5px solid var(--yellow);border-radius:var(--radius-sm);padding:10px 14px;font-size:13px;font-weight:500;color:#7A6000;margin-bottom:8px}
+.quiz-counter{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--coral);margin-bottom:10px}
+.quiz-q{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;line-height:1.35;color:var(--purple-deep);letter-spacing:-0.3px;margin-bottom:20px}
+.quiz-opts{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{width:100%;text-align:left;padding:16px 18px;background:var(--white);border:1.5px solid rgba(56,0,54,0.1);border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;color:var(--ink);cursor:pointer;transition:all 0.15s ease;line-height:1.45}
+.quiz-opt:hover:not(:disabled){border-color:var(--purple-bright);background:var(--lilac-white)}
+.quiz-opt:disabled{cursor:default}
+.quiz-opt.correct{background:var(--success-light);border-color:var(--success);color:var(--success);font-weight:600}
+.quiz-opt.incorrect{background:var(--coral-pale);border-color:var(--coral);color:var(--coral)}
+.quiz-opt.reveal-correct{background:var(--success-light);border-color:var(--success);color:var(--success);font-weight:600}
+.quiz-feedback{display:none;margin-top:16px;padding:14px 16px;border-radius:var(--radius-sm);font-size:16px;line-height:1.6;font-weight:500;animation:fbIn 0.2s ease}
+.quiz-feedback.show{display:block}
+.quiz-feedback.right{background:var(--success-light);color:var(--success);border-left:3px solid var(--success)}
+.quiz-feedback.wrong{background:var(--coral-pale);color:#b03038;border-left:3px solid var(--coral)}
+@keyframes fbIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+#screen-results{background:var(--lilac)}
+.results-hero{text-align:center;padding:36px 0 24px}
+.score-ring{width:116px;height:116px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px;border:5px solid}
+.score-ring.pass{border-color:var(--success);background:var(--success-light)}
+.score-ring.fail{border-color:var(--coral);background:var(--coral-pale)}
+.score-pct{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;line-height:1}
+.score-ring.pass .score-pct{color:var(--success)}
+.score-ring.fail .score-pct{color:var(--coral)}
+.score-frac{font-size:12px;font-weight:600;margin-top:2px;opacity:0.75}
+.score-ring.pass .score-frac{color:var(--success)}
+.score-ring.fail .score-frac{color:var(--coral)}
+.results-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--purple-deep);margin-bottom:8px;letter-spacing:-0.4px}
+.results-msg{font-size:17px;color:var(--ink-60);line-height:1.65;max-width:320px;margin:0 auto 18px}
+.log-status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-60);justify-content:center;font-weight:500}
+.log-dot{width:7px;height:7px;border-radius:50%;background:var(--success)}
+.log-dot.pending{background:var(--yellow);animation:pulse 1.2s infinite}
+.log-dot.error{background:var(--coral)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.review-section{margin-top:28px}
+.review-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink-60);margin-bottom:12px}
+.review-item{background:var(--white);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:8px;border-left:3px solid}
+.review-item.r-correct{border-left-color:var(--success)}
+.review-item.r-incorrect{border-left-color:var(--coral)}
+.review-q{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px;line-height:1.4}
+.review-a{font-size:14px;color:var(--ink-60);line-height:1.5}
+.welcome-nav{padding:16px 0 32px;max-width:560px;width:100%;margin:0 auto;}.welcome-nav .btn{box-shadow:0 4px 16px rgba(0,0,0,0.14);} .toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--purple-deep);color:var(--white);font-size:13px;font-weight:600;padding:10px 20px;border-radius:var(--radius-pill);opacity:0;transition:opacity 0.2s;z-index:200;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+
+.module-intro-badge{display:inline-block;background:var(--lilac-mid);color:var(--purple-deep);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;padding:5px 12px;border-radius:var(--radius-pill);margin-bottom:16px;}
+.outcomes-list{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
+.outcome-item{background:var(--white);border-radius:var(--radius-sm);padding:14px 16px;font-size:16px;color:#242424;font-weight:500;line-height:1.5;}
+.key-idea{background:var(--purple-deep);border-radius:var(--radius);padding:20px;margin-top:20px;}
+.key-idea-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--yellow);margin-bottom:8px;}
+.key-idea p{font-size:16px;line-height:1.65;color:var(--white);font-style:italic;}
+.recap-grid{display:flex;flex-direction:column;gap:12px;margin-top:16px;}
+.recap-card{background:var(--white);border-radius:var(--radius);padding:18px;border-top:4px solid var(--purple-bright);}
+.recap-title{font-size:15px;font-weight:700;color:var(--purple-deep);margin-bottom:3px;}
+.recap-sub{font-size:13px;color:var(--coral);font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.4px;}
+.recap-list{list-style:none;display:flex;flex-direction:column;gap:7px;padding:0;}
+.recap-list li{font-size:15px;color:#242424;line-height:1.5;padding-left:16px;position:relative;}
+.recap-list li::before{content:"·";position:absolute;left:0;color:var(--purple-bright);font-weight:700;}
+
+.back-btn{background:none;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;color:var(--ink-60);cursor:pointer;display:flex;align-items:center;gap:6px;padding:0;margin-bottom:20px;transition:color 0.15s;}
+.back-btn:hover{color:var(--purple-deep);}
+.back-btn svg{flex-shrink:0;}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="screen active" id="screen-email">
+  <div class="deco-stars" aria-hidden="true">
+    <svg class="deco-star" style="top:-2%;left:-3%;width:120px;opacity:0.18;" viewBox="0 0 40 40"><path d="M20 0C20 11 29 20 40 20C29 20 20 29 20 40C20 29 11 20 0 20C11 20 20 11 20 0Z" fill="#AF56E9"/></svg>
+    <svg class="deco-star" style="top:5%;right:-1%;width:76px;opacity:0.15;" viewBox="0 0 40 40"><path d="M20 0C20 11 29 20 40 20C29 20 20 29 20 40C20 29 11 20 0 20C11 20 20 11 20 0Z" fill="#FF4F58"/></svg>
+    <svg class="deco-star" style="top:22%;left:7%;width:32px;opacity:0.22;" viewBox="0 0 40 40"><path d="M20 0C20 11 29 20 40 20C29 20 20 29 20 40C20 29 11 20 0 20C11 20 20 11 20 0Z" fill="#FFDD7D"/></svg>
+    <svg class="deco-star" style="top:38%;right:5%;width:22px;opacity:0.18;" viewBox="0 0 40 40"><path d="M20 0C20 11 29 20 40 20C29 20 20 29 20 40C20 29 11 20 0 20C11 20 20 11 20 0Z" fill="#700083"/></svg>
+    <svg class="deco-star" style="bottom:14%;right:-4%;width:104px;opacity:0.14;" viewBox="0 0 40 40"><path d="M20 0C20 11 29 20 40 20C29 20 20 29 20 40C20 29 11 20 0 20C11 20 20 11 20 0Z" fill="#AF56E9"/></svg>
+    <svg class="deco-star" style="bottom:22%;left:1%;width:60px;opacity:0.16;" viewBox="0 0 40 40"><path d="M20 0C20 11 29 20 40 20C29 20 20 29 20 40C20 29 11 20 0 20C11 20 20 11 20 0Z" fill="#FF4F58"/></svg>
+    <svg class="deco-star" style="top:54%;left:17%;width:16px;opacity:0.20;" viewBox="0 0 40 40"><path d="M20 0C20 11 29 20 40 20C29 20 20 29 20 40C20 29 11 20 0 20C11 20 20 11 20 0Z" fill="#FFDD7D"/></svg>
+    <svg class="deco-star" style="top:30%;right:19%;width:13px;opacity:0.18;" viewBox="0 0 40 40"><path d="M20 0C20 11 29 20 40 20C29 20 20 29 20 40C20 29 11 20 0 20C11 20 20 11 20 0Z" fill="#380036"/></svg>
+  </div>
+  <div class="content">
+    <div class="welcome-top">
+      <div class="welcome-logo-wrap">
+        <svg class="welcome-logo-star" viewBox="0 0 34 34" fill="none"><path d="M17 0C17 9.4 25.6 17 34 17C25.6 17 17 25.6 17 34C17 25.6 8.4 17 0 17C8.4 17 17 9.4 17 0Z" fill="#380036"/></svg>
+        <span class="welcome-logo-name">RubyWell</span>
+      </div>
+      <div class="welcome-eyebrow">Track 1 — Your Role as a Caregiver</div>
+      <h1 class="welcome-title">Welcome to<br><em>RubyWell.</em></h1>
+      <p class="welcome-sub">Learn what RubyWell is, who your care navigator is, and how this program works for you.</p>
+      <div class="module-tags">
+        <span class="module-tag">✦ 5 short lessons</span>
+        <span class="module-tag">✦ 7-question quiz</span>
+        <span class="module-tag">✦ About 6 minutes</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <label class="form-label" for="email-input">Your email address</label>
+      <input class="form-input" type="email" id="email-input" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off"/>
+      <div class="form-error" id="email-error">Please enter a valid email address.</div>
+      <div style="margin-top:16px;"><button class="btn btn-primary" onclick="handleStart()">Get Started →</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-content">
+  <div class="header">
+    <div class="logo"><svg class="logo-star" viewBox="0 0 26 26" fill="none"><path d="M13 0C13 7.2 19.8 13 26 13C19.8 13 13 19.8 13 26C13 19.8 6.2 13 0 13C6.2 13 13 7.2 13 0Z" fill="#380036"/></svg><span class="logo-name">RubyWell</span></div>
+    <div class="header-right"><div class="header-label" id="content-label">Module 1</div><div class="progress-track"><div class="progress-bar" id="content-progress" style="width:10%"></div></div></div>
+  </div>
+  <div class="content" id="content-body"></div>
+  <div class="bottom-nav">
+    <div class="video-gate-notice" id="video-gate-notice">⚠️ Please watch the video above before continuing</div>
+    <button class="btn btn-primary" id="content-next-btn" onclick="handleContentNext()">Continue →</button>
+  </div>
+</div>
+
+<div class="screen" id="screen-quiz">
+  <div class="header">
+    <div class="logo"><svg class="logo-star" viewBox="0 0 26 26" fill="none"><path d="M13 0C13 7.2 19.8 13 26 13C19.8 13 13 19.8 13 26C13 19.8 6.2 13 0 13C6.2 13 13 7.2 13 0Z" fill="#380036"/></svg><span class="logo-name">RubyWell</span></div>
+    <div class="header-right"><div class="header-label" id="quiz-label">Quiz · Q1</div><div class="progress-track"><div class="progress-bar" id="quiz-progress" style="width:80%"></div></div></div>
+  </div>
+  <div class="content" id="quiz-body"></div>
+  <div class="bottom-nav"><button class="btn btn-disabled" id="quiz-next-btn" onclick="handleQuizNext()">Next question →</button></div>
+</div>
+
+<div class="screen" id="screen-results">
+  <div class="header">
+    <div class="logo"><svg class="logo-star" viewBox="0 0 26 26" fill="none"><path d="M13 0C13 7.2 19.8 13 26 13C19.8 13 13 19.8 13 26C13 19.8 6.2 13 0 13C6.2 13 13 7.2 13 0Z" fill="#380036"/></svg><span class="logo-name">RubyWell</span></div>
+    <div class="header-right"><div class="header-label">Module 1 · Complete</div><div class="progress-track"><div class="progress-bar" style="width:100%"></div></div></div>
+  </div>
+  <div class="content" id="results-body"></div>
+  <div class="bottom-nav" id="results-nav"></div>
+</div>
+
+<script>
+const MODULE_CONFIG={
+  id:"M1",
+  title:"Welcome to RubyWell",
+  subtitle:"Module 1 of 5",
+  estimatedTime:"6 min",
+
+  // ── Welcome screen ──────────────────────────────────────
+  welcome:{
+    tag:"Track 1 — Your Role as a Caregiver",
+    title:"Welcome to RubyWell",
+    description:"Learn what RubyWell is, who your care navigator is, and how this program works for you.",
+    timeEstimate:"About 6 minutes",
+    ctaText:"Get Started →"
+  },
+
+  // ── Content screens ──────────────────────────────────────
+  screens:[
+    {
+      id:"s1",
+      title:"Welcome to RubyWell",
+      videoUrl:null,
+      videoGated:false,
+      body:`
+        <div class="module-intro-badge">Track 1 — Your Role as a Caregiver</div>
+        <p>Learn what RubyWell is, who your care navigator is, and how this program works for you.</p>
+        <p><strong>About 6 minutes</strong></p>
+        <div class="outcomes-list">
+          <div class="outcome-item">✦ Understand what RubyWell is and why the program exists</div>
+          <div class="outcome-item">✦ Know the difference between RubyWell and your JAA home health team</div>
+          <div class="outcome-item">✦ Know what your care navigator does and how to reach them</div>
+          <div class="outcome-item">✦ Understand how the program works: surveys, huddles, and check-ins</div>
+        </div>
+      `
+    },
+    {
+      id:"s2",
+      title:"Welcome to RubyWell — A Message from Your Care Team",
+      videoUrl:"https://www.youtube.com/embed/dQw4w9WgXcQ",
+      videoTitle:"A Message from Julie — RubyWell Founder & CEO",
+      videoGated:true,
+      body:`
+        <div class="key-idea">
+          <div class="key-idea-label">Key Idea</div>
+          <p>"Your care navigator is your first call for almost anything. They are not a dead end — they are your personal guide through this program and your direct connection to the care team."</p>
+        </div>
+      `
+    },
+    {
+      id:"s3",
+      title:"Who Does What — Your Care Team, Explained",
+      videoUrl:"https://www.youtube.com/embed/dQw4w9WgXcQ",
+      videoTitle:"Your Care Team, Explained",
+      videoGated:true,
+      body:`
+        <div class="key-idea">
+          <div class="key-idea-label">Key Idea</div>
+          <p>"Your care navigator is your first call for almost anything. They are not a dead end — they are your personal guide through this program and your direct connection to the care team."</p>
+        </div>
+      `
+    },
+    {
+      id:"s4",
+      title:"Let's Recap Your Care Team",
+      videoUrl:null,
+      videoGated:false,
+      body:`
+        <p>Here's a quick recap of who does what.</p>
+        <div class="recap-grid">
+          <div class="recap-card">
+            <div class="recap-title">JAA Home Health</div>
+            <div class="recap-sub">Your loved one's clinical care partner</div>
+            <ul class="recap-list">
+              <li>Sends nurses and home health aides to your home</li>
+              <li>Provides hands-on clinical care — vitals, wound care, medications, therapy</li>
+              <li>Manages the medical side of your loved one's care</li>
+              <li>Coordinates with RubyWell to keep everyone aligned</li>
+            </ul>
+          </div>
+          <div class="recap-card">
+            <div class="recap-title">Your Care Navigator</div>
+            <div class="recap-sub">Your dedicated go-to person</div>
+            <ul class="recap-list">
+              <li>Assigned specifically to you — knows your name and your situation</li>
+              <li>Available by text, call, email, or video</li>
+              <li>Helps you navigate questions, concerns, and next steps</li>
+              <li>Bridges communication between you and the clinical team</li>
+            </ul>
+          </div>
+          <div class="recap-card">
+            <div class="recap-title">RubyWell</div>
+            <div class="recap-sub">Your program and support team</div>
+            <ul class="recap-list">
+              <li>Runs this training program and manages your experience</li>
+              <li>Assigns you a personal care navigator</li>
+              <li>Checks in monthly to see how things are going</li>
+              <li>Provides technical support as needed</li>
+            </ul>
+          </div>
+        </div>
+      `
+    },
+    {
+      id:"s5",
+      title:"What to Expect From the Program",
+      videoUrl:"https://www.youtube.com/embed/dQw4w9WgXcQ",
+      videoTitle:"How the Program Works",
+      videoGated:true,
+      body:`
+        <p>Now that you know who's in your corner — here's what being part of this program actually looks like.</p>
+      `
+    }
+  ],
+
+  // ── Quiz ──────────────────────────────────────────────────
+  quiz:{
+    passingScore:0.75,
+    passingMessage:"You passed! You're officially on your way through Caregiver 101.",
+    failMessage:"You didn't quite reach 75% this time — no worries. Review the module and try again. You've got this.",
+    questions:[
+      {
+        q:"What is RubyWell's primary focus in this program?",
+        opts:[
+          "Managing your loved one's medical care and appointments",
+          "Supporting you, the family caregiver, with resources, connection, and guidance",
+          "Replacing the home health agency for clinical visits",
+          "Providing billing and insurance support for home health services"
+        ],
+        correct:1,
+        explanation:"RubyWell's focus is on supporting you, the caregiver. JAA handles your loved one's clinical care. RubyWell handles your support, resources, and connection."
+      },
+      {
+        q:"The person who comes to your loved one's home to check their vitals, help with medications, and provide hands-on care is sent by:",
+        opts:[
+          "RubyWell",
+          "Your care navigator",
+          "Your loved one's home health agency",
+          "The RubyWell program team"
+        ],
+        correct:2,
+        explanation:"The nurse or aide who comes to your home for clinical care is from JAA — the home health agency. RubyWell provides your care navigator and program support, but does not send clinical staff."
+      },
+      {
+        q:"You have a question about your loved one's care plan and aren't sure who to call. What should you do?",
+        opts:[
+          "Call the home health agency's on-call nurse line",
+          "Call 911 to be safe",
+          "Reach out to your care navigator — they will help you figure out the right next step",
+          "Wait until your next monthly check-in to ask"
+        ],
+        correct:2,
+        explanation:"Your care navigator is the right first call when you're unsure. They can answer your question directly or connect you to JAA or another resource. You never have to figure it out alone."
+      },
+      {
+        q:"What are the weekly surveys in the RubyWell program for?",
+        opts:[
+          "Grading your performance as a caregiver",
+          "Collecting data for medical research only",
+          "Helping your care navigator stay connected to how you're doing so they can support you better",
+          "Tracking your loved one's clinical changes for the home health agency"
+        ],
+        correct:2,
+        explanation:"Surveys are how your care navigator checks in on you — the caregiver. Your honest responses help them support you more effectively. They are not about grading you or clinical research."
+      },
+      {
+        q:"What is a huddle?",
+        opts:[
+          "A one-on-one clinical assessment with a nurse",
+          "A weekly group session hosted by your care navigator — a space to connect with other caregivers",
+          "A required phone call with the JAA clinical team",
+          "A monthly review of your loved one's care plan"
+        ],
+        correct:1,
+        explanation:"Huddles are weekly group sessions hosted by your care navigator. They are not clinical — they're about community, peer support, and connection with other caregivers going through similar experiences."
+      },
+      {
+        q:"How can you reach your care navigator?",
+        opts:[
+          "Text only — they don't take phone calls",
+          "Only through the RubyWell app",
+          "Text, call, email, or video call",
+          "Through JAA's main phone line"
+        ],
+        correct:2,
+        explanation:"Your care navigator is reachable by text, call, email, or video call. They are your personal point of contact, not a call center. Text is usually fastest for everyday questions."
+      },
+      {
+        q:"Your participation stipend from RubyWell is based on which of the following?",
+        opts:[
+          "Whether your loved one's health improves during the program",
+          "How often you call your care navigator",
+          "Your active engagement — completing training, surveys, and check-ins",
+          "Your loved one's hospital readmission rate"
+        ],
+        correct:2,
+        explanation:"Stipend payments are based on your participation — completing training modules, filling out surveys, and joining check-ins. They are never tied to clinical outcomes for your loved one."
+      }
+    ]
+  },
+
+  sheetsWebAppUrl:"https://script.google.com/macros/s/AKfycby8pWmsrx8-uDayhUJiFudNOvcfHu2Gv_CP6NHmtKfS2B2OmSowCTAl05WDfCRMDfTlzw/exec",
+};
+
+let learnerEmail='',currentScreenIdx=0,currentQuestionIdx=0,quizAnswers=[],moduleStartTime=null,videoWatched={};
+
+function showToast(msg,ms=3000){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),ms)}
+function goTo(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function isValidEmail(e){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}
+
+function handleStart(){
+  const input=document.getElementById('email-input'),error=document.getElementById('email-error'),email=input.value.trim();
+  if(!isValidEmail(email)){input.classList.add('error');error.classList.add('visible');input.focus();return}
+  input.classList.remove('error');error.classList.remove('visible');
+  learnerEmail=email;moduleStartTime=Date.now();currentScreenIdx=0;videoWatched={};
+  renderContentScreen();goTo('screen-content');
+}
+
+document.getElementById('email-input').addEventListener('keydown',e=>{if(e.key==='Enter')handleStart()});
+document.getElementById('email-input').addEventListener('input',function(){this.classList.remove('error');document.getElementById('email-error').classList.remove('visible')});
+
+function renderContentScreen(){
+  const screens=MODULE_CONFIG.screens,screen=screens[currentScreenIdx];
+  const pct=Math.round(((currentScreenIdx+1)/(screens.length+2))*80);
+  document.getElementById('content-label').textContent=`Module 1 · ${screen.title}`;
+  document.getElementById('content-progress').style.width=pct+'%';
+  let videoHtml='';
+  if(screen.videoUrl){videoHtml=`<div class="video-wrap"><iframe id="vframe-${screen.id}" src="${screen.videoUrl}?enablejsapi=1&rel=0" title="${screen.videoTitle||'Module video'}" allowfullscreen allow="autoplay"></iframe></div><div class="video-watched-badge ${videoWatched[screen.id]?'show':''}" id="vbadge-${screen.id}"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" fill="#1A7A4A"/><path d="M4 7l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Video watched</div>`}
+  const isGated=screen.videoGated&&screen.videoUrl&&!videoWatched[screen.id];
+  document.getElementById('video-gate-notice').style.display=isGated?'flex':'none';
+  const nb=document.getElementById('content-next-btn');
+  nb.className=isGated?'btn btn-disabled':'btn btn-primary';
+  nb.textContent=currentScreenIdx<screens.length-1?'Continue →':'Take the quiz →';
+  document.getElementById('content-body').innerHTML=`<button class="back-btn" onclick="handleContentBack()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</button><h1 class="screen-title">${screen.title}</h1>${videoHtml}<div class="body-text">${screen.body}</div>`;
+  if(screen.videoGated&&screen.videoUrl&&!videoWatched[screen.id]){const iframe=document.getElementById(`vframe-${screen.id}`);if(iframe)iframe.addEventListener('load',()=>setTimeout(()=>markVideoWatched(screen.id),8000))}
+}
+
+function markVideoWatched(screenId){
+  if(videoWatched[screenId])return;videoWatched[screenId]=true;
+  const badge=document.getElementById(`vbadge-${screenId}`);if(badge)badge.classList.add('show');
+  document.getElementById('video-gate-notice').style.display='none';
+  document.getElementById('content-next-btn').className='btn btn-primary';
+}
+
+
+function handleContentBack(){
+  if(currentScreenIdx === 0){
+    // Back to email screen
+    goTo('screen-email');
+  } else {
+    currentScreenIdx--;
+    renderContentScreen();
+    window.scrollTo(0,0);
+  }
+}
+
+function handleContentNext(){
+  const screen=MODULE_CONFIG.screens[currentScreenIdx];
+  if(screen.videoGated&&screen.videoUrl&&!videoWatched[screen.id]){document.getElementById('video-gate-notice').style.display='flex';showToast('Please watch the video first');return}
+  currentScreenIdx++;
+  if(currentScreenIdx<MODULE_CONFIG.screens.length){renderContentScreen();window.scrollTo(0,0)}
+  else{currentQuestionIdx=0;quizAnswers=[];renderQuizQuestion();goTo('screen-quiz')}
+}
+
+
+function handleQuizBack(){
+  if(currentQuestionIdx === 0){
+    // Back to last content screen
+    currentScreenIdx = MODULE_CONFIG.screens.length - 1;
+    renderContentScreen();
+    goTo('screen-content');
+  } else {
+    currentQuestionIdx--;
+    quizAnswers.pop();
+    renderQuizQuestion();
+    window.scrollTo(0,0);
+  }
+}
+
+function renderQuizQuestion(){
+  const questions=MODULE_CONFIG.quiz.questions,q=questions[currentQuestionIdx];
+  const pct=80+Math.round(((currentQuestionIdx+1)/questions.length)*19);
+  document.getElementById('quiz-label').textContent=`Quiz · Q${currentQuestionIdx+1} of ${questions.length}`;
+  document.getElementById('quiz-progress').style.width=pct+'%';
+  document.getElementById('quiz-body').innerHTML=`<button class="back-btn" onclick="handleQuizBack()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</button><div class="quiz-counter">Question ${currentQuestionIdx+1} of ${questions.length}</div><div class="quiz-q">${q.q}</div><div class="quiz-opts">${q.opts.map((opt,i)=>`<button class="quiz-opt" id="opt-${i}" onclick="selectAnswer(${i})">${opt}</button>`).join('')}</div><div class="quiz-feedback" id="quiz-feedback"></div>`;
+  const nb=document.getElementById('quiz-next-btn');nb.className='btn btn-disabled';nb.textContent=currentQuestionIdx<questions.length-1?'Next question →':'See my results →';
+}
+
+function selectAnswer(idx){
+  const q=MODULE_CONFIG.quiz.questions[currentQuestionIdx],isCorrect=idx===q.correct;
+  quizAnswers.push({question:q.q,chosenIdx:idx,chosenText:q.opts[idx],correctIdx:q.correct,correctText:q.opts[q.correct],correct:isCorrect});
+  document.querySelectorAll('.quiz-opt').forEach(el=>el.disabled=true);
+  document.getElementById('opt-'+idx).classList.add(isCorrect?'correct':'incorrect');
+  if(!isCorrect)document.getElementById('opt-'+q.correct).classList.add('reveal-correct');
+  const fb=document.getElementById('quiz-feedback');fb.className='quiz-feedback show '+(isCorrect?'right':'wrong');fb.textContent=(isCorrect?'✓ ':'✗ ')+q.explanation;
+  document.getElementById('quiz-next-btn').className='btn btn-primary';
+}
+
+function handleQuizNext(){
+  if(document.getElementById('quiz-next-btn').classList.contains('btn-disabled'))return;
+  currentQuestionIdx++;
+  if(currentQuestionIdx<MODULE_CONFIG.quiz.questions.length){renderQuizQuestion();window.scrollTo(0,0)}else showResults();
+}
+
+function showResults(){
+  const questions=MODULE_CONFIG.quiz.questions,correct=quizAnswers.filter(a=>a.correct).length;
+  const pct=Math.round((correct/questions.length)*100),passed=(correct/questions.length)>=MODULE_CONFIG.quiz.passingScore;
+  const duration=Math.round((Date.now()-moduleStartTime)/1000);
+  logCompletion({email:learnerEmail,moduleName:MODULE_CONFIG.title,passed,scorePct:pct,durationSeconds:duration,answers:quizAnswers});
+  const reviewHtml=quizAnswers.map((a,i)=>`<div class="review-item ${a.correct?'r-correct':'r-incorrect'}"><div class="review-q">${a.correct?'✓':'✗'} Q${i+1}: ${a.question}</div><div class="review-a">Your answer: ${a.chosenText}${!a.correct?`<br>Correct: ${a.correctText}`:''}</div></div>`).join('');
+  document.getElementById('results-body').innerHTML=`<div class="results-hero"><div class="score-ring ${passed?'pass':'fail'}"><div class="score-pct">${pct}%</div><div class="score-frac">${correct}/${questions.length}</div></div><div class="results-title">${passed?'You passed! ✦':'Not quite yet'}</div><p class="results-msg">${passed?MODULE_CONFIG.quiz.passingMessage:MODULE_CONFIG.quiz.failMessage}</p><div class="log-status"><div class="log-dot pending" id="log-dot"></div><span id="log-label">Saving your results...</span></div></div><div class="review-section"><div class="review-label">Your answers</div>${reviewHtml}</div>`;
+  document.getElementById('results-nav').innerHTML=passed?`<button class="btn btn-primary" onclick="handleComplete()">Continue to Module 2 →</button>`:`<button class="btn btn-primary" onclick="restartModule()">Start over →</button><button class="btn btn-secondary" onclick="retakeQuiz()">Retake quiz only</button>`;
+  goTo('screen-results');
+}
+
+function handleComplete(){showToast('Module 1 complete!');setTimeout(()=>{window.location.href='/'},1500)}
+function restartModule(){currentScreenIdx=0;currentQuestionIdx=0;quizAnswers=[];videoWatched={};moduleStartTime=Date.now();renderContentScreen();goTo('screen-content')}
+function retakeQuiz(){currentQuestionIdx=0;quizAnswers=[];renderQuizQuestion();goTo('screen-quiz')}
+
+async function logCompletion(data){
+  const url=MODULE_CONFIG.sheetsWebAppUrl;
+  if(!url||url==='YOUR_APPS_SCRIPT_URL_HERE'){updateLogStatus('warn','Logging not configured yet');return}
+  const payload={date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),timestamp:new Date().toISOString(),email:data.email,moduleName:data.moduleName,passed:data.passed?'Yes':'No',score:data.scorePct+'%',durationSeconds:data.durationSeconds,...Object.fromEntries(data.answers.map((a,i)=>[`q${i+1}`,`${a.chosenText} (${a.correct?'correct':'incorrect'})`]))};
+  try{await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});updateLogStatus('success','Results saved')}
+  catch(err){updateLogStatus('error','Could not save — let your CN know')}
+}
+
+function updateLogStatus(state,msg){
+  const dot=document.getElementById('log-dot'),label=document.getElementById('log-label');
+  if(!dot||!label)return;dot.className='log-dot'+(state!=='success'?' '+state:'');label.textContent=msg;
+}
+</script>
+</body>
+</html>
